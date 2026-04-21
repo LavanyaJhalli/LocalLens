@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+coverage/
+uploads/
+__pycache__/
+.pytest_cache/
+*.pyc
+venv/
+.venv/
+.DS_Store
+Thumbs.db
+

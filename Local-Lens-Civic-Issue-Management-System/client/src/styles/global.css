@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-civic-50: #effaf8;
+  --color-civic-100: #d8f3ee;
+  --color-civic-200: #b5e6de;
+  --color-civic-300: #7cd2c7;
+  --color-civic-400: #4db7ae;
+  --color-civic-500: #29988f;
+  --color-civic-600: #1f7a74;
+  --color-civic-700: #1e615d;
+  --color-civic-800: #1d4e4b;
+  --color-civic-900: #1b4140;
+  --color-marine-950: #06141f;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --shadow-premium: 0 24px 80px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-950 font-sans text-slate-800 antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(41, 152, 143, 0.18), transparent 24rem),
+      radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 28rem),
+      linear-gradient(180deg, #f7fbff 0%, #eef7f7 42%, #f8fbff 100%);
+      /*linear-gradient(180deg, #fdf2f8 0%, #fce7f3 42%, #fbcfe8 100%);*/
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  input,
+  textarea {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-white/70 bg-white/90 shadow-[0_18px_70px_rgba(15,23,42,0.08)] backdrop-blur;
+  }
+
+  .soft-panel {
+    @apply rounded-2xl border border-slate-200/80 bg-white/80 shadow-[0_16px_50px_rgba(15,23,42,0.06)] backdrop-blur;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition duration-200 placeholder:text-slate-400 focus:border-civic-400 focus:ring-4 focus:ring-civic-100;
+  }
+
+  .textarea-field {
+    @apply min-h-[132px] w-full resize-y rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition duration-200 placeholder:text-slate-400 focus:border-civic-400 focus:ring-4 focus:ring-civic-100;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-civic-600 to-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-civic-500/20 transition duration-200 hover:-translate-y-0.5 hover:from-civic-500 hover:to-sky-500 hover:shadow-xl hover:shadow-civic-500/30 disabled:cursor-wait disabled:opacity-70;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-civic-200 hover:text-civic-700 hover:shadow-md;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+  }
+
+  .section-copy {
+    @apply text-sm leading-6 text-slate-600 sm:text-base;
+  }
+}
+
+.leaflet-container {
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+.issue-map {
+  width: 100%;
+  min-height: 320px;
+}
